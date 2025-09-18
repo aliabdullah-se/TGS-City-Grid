@@ -234,6 +234,8 @@ bool CityGrid::run(
     const std::string& incidentPath,
     const std::string& scriptPath) {
 
+    // Open all streams before inserting anything so a missing script leaves the indexes
+    // untouched.
     std::ifstream junctionFile(junctionPath);
 
     if (!junctionFile) {
