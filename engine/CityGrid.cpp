@@ -158,6 +158,8 @@ void CityGrid::loadIncidents(
     while (std::getline(input, line)) {
         ++lineNumber;
 
+        // getline can leave a carriage return attached to the timestamp on Windows-formatted
+        // input.
         if (!line.empty() &&
             line[line.size() - 1] == '\r')
             line.erase(line.size() - 1);
