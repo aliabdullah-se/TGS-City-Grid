@@ -55,6 +55,8 @@ bool CityGrid::number(const std::string& text,
     for (std::string::size_type i = 0;
          i < text.size(); ++i) {
 
+        // Signs and internal spaces fail here even if a general integer conversion would
+        // accept a prefix.
         if (text[i] < '0' || text[i] > '9')
             return false;
 
