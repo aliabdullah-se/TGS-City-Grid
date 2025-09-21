@@ -28,6 +28,8 @@ bool CityGrid::fields(const std::string& line, int needed,
          i <= line.size(); ++i) {
 
         if (i == line.size() || line[i] == '|') {
+            // A trailing separator can create an extra field. Guard the output array before
+            // writing it.
             if (count >= needed)
                 return false;
 
