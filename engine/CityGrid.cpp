@@ -11,6 +11,8 @@ std::string CityGrid::trim(const std::string& text) {
     std::string::size_type last =
         text.find_last_not_of(" \t");
 
+    // Both endpoints are inclusive, so a single nonblank character contributes one to the
+    // length.
     return text.substr(first, last - first + 1);
 }
 
