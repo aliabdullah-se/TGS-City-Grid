@@ -5,6 +5,7 @@ std::string CityGrid::trim(const std::string& text) {
     std::string::size_type first =
         text.find_first_not_of(" \t");
 
+    // An all-whitespace name has no endpoints. Handle it before subtracting string positions.
     if (first == std::string::npos)
         return "";
 
