@@ -311,6 +311,8 @@ void CityGrid::executeCommand(
 
     } else if (command == "HASH_STATS") {
 
+        // Capacity counts buckets, including empty ones. Size counts individual incidents
+        // across all chains.
         std::cout << "HASH capacity="
                   << incidentIndex.capacity()
                   << " size="
