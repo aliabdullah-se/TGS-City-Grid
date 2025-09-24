@@ -298,6 +298,8 @@ void CityGrid::executeCommand(
             // destroys the incident.
             int servedId = incident->id;
 
+            // extractMax already removed the heap entry. Calling closeIncident would search
+            // the queue again.
             incidentIndex.remove(servedId);
             incidents.remove(servedId);
 
