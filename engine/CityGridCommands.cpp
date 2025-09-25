@@ -146,6 +146,7 @@ void CityGrid::executeCommand(
 
         std::cout << "JUNCTIONS " << junctions.size() << '\n';
 
+        // Visiting junctions in key order keeps CITY_LIST independent of AVL rotations.
         junctions.inOrder(
             [](const int&, const Junction& junction) {
                 printJunction(junction);
