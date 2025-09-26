@@ -51,6 +51,8 @@ void CityGrid::executeScript(std::ifstream& script) {
 void CityGrid::executeCommand(
     const std::string& line, int lineNumber) {
 
+    // Command arguments end at whitespace. Quotes do not group a multiword name in this
+    // parser.
     std::istringstream input(line);
     std::string word[6];
     std::string token;
