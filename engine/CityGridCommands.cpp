@@ -38,6 +38,7 @@ void CityGrid::executeScript(std::ifstream& script) {
         if (!line.empty() && line[line.size() - 1] == '\r')
             line.erase(line.size() - 1);
 
+        // Trim before testing the first character so indented script comments are skipped too.
         line = trim(line);
 
         if (line.empty() || line[0] == '#')
