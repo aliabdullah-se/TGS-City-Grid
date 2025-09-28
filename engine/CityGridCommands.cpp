@@ -17,6 +17,8 @@ void CityGrid::printIncident(const Incident& incident) {
 }
 
 void CityGrid::closeIncident(int id) {
+    // Callers must confirm the ID exists before closing it. The status check dereferences this
+    // lookup.
     Incident* incident = incidentIndex.find(id);
 
     if (incident->status == "PENDING")
