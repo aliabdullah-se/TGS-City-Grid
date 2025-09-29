@@ -123,6 +123,8 @@ private:
                                  Visitor& visit) {
         if (node == nullptr) return;
 
+        // Visiting the parent first exposes differences in shape between trees with identical
+        // sorted keys.
         visit(node->key, node->value);
         traversePreOrder(node->left, visit);
         traversePreOrder(node->right, visit);
