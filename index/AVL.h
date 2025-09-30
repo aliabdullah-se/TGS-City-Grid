@@ -99,6 +99,7 @@ private:
         }
 
         if (balance < -1) {
+            // For insertions 10, 30, 20, promote 20 above 30 before rotating it to the root.
             if (key < node->right->key)
                 node->right = rotateRight(node->right);
 
