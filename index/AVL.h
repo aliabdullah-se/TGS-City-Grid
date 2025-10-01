@@ -33,6 +33,8 @@ private:
     }
 
     static int balanceFactor(const Node* node) {
+        // Positive balance means the left subtree is taller. A difference of one needs no
+        // rotation.
         return nodeHeight(node->left) - nodeHeight(node->right);
     }
 
