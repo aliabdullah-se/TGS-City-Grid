@@ -140,6 +140,8 @@ public:
         destroy(root);
     }
 
+    // Copying the root pointer would make two trees responsible for destroying the same
+    // records.
     BST(const BST&) = delete;
     BST& operator=(const BST&) = delete;
 
