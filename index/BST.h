@@ -41,6 +41,8 @@ private:
         if (node->left == nullptr) {
             smallest = node;
             // The minimum has no left child. Its right child fills the gap left by detaching it.
+            // The minimum has no left child. Its right subtree fills the gap left after
+            // detaching it.
             Node* remaining = node->right;
             node->right = nullptr;
             return remaining;
