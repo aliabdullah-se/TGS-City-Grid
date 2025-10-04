@@ -77,6 +77,8 @@ public:
             Node* current = buckets[i];
 
             while (current != nullptr) {
+                // Preserve the link before deleting this node. The bucket head alone cannot
+                // recover the remaining chain.
                 Node* next = current->next;
                 delete current;
                 current = next;
