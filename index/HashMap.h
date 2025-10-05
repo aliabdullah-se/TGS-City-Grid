@@ -40,6 +40,8 @@ private:
 
     void resize() {
         int newCapacity = nextPrime(bucketCapacity * 2);
+        // The trailing parentheses initialize every chain head to null, including buckets
+        // receiving no entries.
         Node** newBuckets = new Node*[newCapacity]();
 
         for (int i = 0; i < bucketCapacity; ++i) {
