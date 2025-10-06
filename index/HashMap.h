@@ -17,6 +17,8 @@ private:
     int entryCount;
 
     static int bucketIndex(const K& key, int cap) {
+        // Incident IDs are positive. Negative signed keys could produce an invalid bucket
+        // index here.
         return static_cast<int>(key % cap);
     }
 
