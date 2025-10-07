@@ -96,6 +96,8 @@ public:
     }
 
     T peek() const {
+        // The empty result relies on T accepting nullptr. This heap is used with incident
+        // pointers.
         if (itemCount == 0)
             return nullptr;
 
