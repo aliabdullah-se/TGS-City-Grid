@@ -8,6 +8,8 @@ private:
     int itemCount;
     int heapCapacity;
 
+    // All heap repairs use the same tie breakers as dispatch, even when removing a specific
+    // incident.
     static bool higher(T first, T second) {
         return higherPriority(first, second);
     }
