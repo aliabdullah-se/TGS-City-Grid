@@ -250,6 +250,8 @@ bool CityGrid::run(
         return false;
     }
 
+    // Incidents can reference only accepted junctions, so load the directory before resolving
+    // any incident IDs.
     loadJunctions(junctionFile, junctionPath);
     loadIncidents(incidentFile, incidentPath);
 
