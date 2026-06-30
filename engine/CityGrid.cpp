@@ -198,6 +198,8 @@ void CityGrid::loadIncidents(
             continue;
         }
 
+        // Allocate only after both index checks pass. Rejected rows leave neither a record nor
+        // an index entry.
         Incident* incident = new Incident;
 
         incident->id = id;
