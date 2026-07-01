@@ -168,6 +168,8 @@ void CityGrid::loadIncidents(
         int timestamp = 0;
         std::string reason;
 
+        // Field errors take precedence over lookup failures. A duplicate ID is reported before
+        // a missing junction.
         if (!fields(line, 5, part))
             reason = "wrong field count";
         else if (!number(part[0], 1, 999999999, id))
