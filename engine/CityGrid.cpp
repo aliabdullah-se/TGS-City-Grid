@@ -108,6 +108,8 @@ void CityGrid::loadJunctions(
         int id = 0;
         std::string reason;
 
+        // Stop at the first invalid field so a malformed row produces one diagnostic and one
+        // rejection.
         if (!fields(line, 3, part))
             reason = "wrong field count";
         else if (!number(part[0], 1, 999999999, id))
