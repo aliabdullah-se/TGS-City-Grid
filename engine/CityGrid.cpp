@@ -101,6 +101,8 @@ void CityGrid::loadJunctions(
             line[line.size() - 1] == '\r')
             line.erase(line.size() - 1);
 
+        // Blank lines consume a physical line number but do not contribute to either load
+        // total.
         if (blank(line))
             continue;
 
