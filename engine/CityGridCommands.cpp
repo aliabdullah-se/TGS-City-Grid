@@ -288,6 +288,8 @@ void CityGrid::executeCommand(
         if (incident == nullptr) {
             std::cout << "NO PENDING INCIDENTS\n";
         } else {
+            // Keep the ID by value for the confirmation because erasing the tree entry
+            // destroys the incident.
             int servedId = incident->id;
 
             incidentIndex.remove(servedId);
