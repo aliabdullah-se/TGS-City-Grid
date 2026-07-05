@@ -274,6 +274,8 @@ void CityGrid::executeCommand(
 
     } else if (command == "PRIORITY_NEXT") {
 
+        // Repeated PRIORITY_NEXT calls show the same head until a command changes the pending
+        // set.
         Incident* incident = pending.peek();
 
         if (incident == nullptr)
