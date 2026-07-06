@@ -264,6 +264,8 @@ void CityGrid::executeCommand(
                 reason = "incident " + std::to_string(id)
                          + " is already PENDING";
             } else {
+                // The heap and registry refer to the same record. A later REQUEST sees this
+                // state before it can enqueue a duplicate.
                 incident->status = "PENDING";
                 pending.insert(incident);
 
