@@ -156,6 +156,8 @@ void CityGrid::executeCommand(
 
         std::cout << "JUNCTION PREORDER";
 
+        // An empty traversal never invokes the visitor. Emit its marker here so the report
+        // still has a value.
         if (junctions.size() == 0) {
             std::cout << " EMPTY";
         } else {
