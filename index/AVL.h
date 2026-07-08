@@ -142,6 +142,8 @@ public:
 
     bool insert(const K& key, const V& value) {
         bool inserted = false;
+        // A rotation at the top changes which node anchors the tree even when the old root
+        // still exists.
         root = insertNode(root, key, value, inserted);
         return inserted;
     }
