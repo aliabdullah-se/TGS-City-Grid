@@ -80,6 +80,8 @@ private:
         else
             return node;
 
+        // The recursive call may have rotated a child. Read both heights from the newly
+        // attached subtrees.
         updateHeight(node);
         int balance = balanceFactor(node);
 
