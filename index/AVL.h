@@ -65,6 +65,8 @@ private:
 
     Node* insertNode(Node* node, const K& key,
                      const V& value, bool& inserted) {
+        // Only reaching a missing child marks an insertion. An equal key leaves the original
+        // value and count intact.
         if (node == nullptr) {
             inserted = true;
             ++nodeCount;
