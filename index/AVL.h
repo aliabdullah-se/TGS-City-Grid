@@ -19,6 +19,8 @@ private:
     int nodeCount;
 
     static int nodeHeight(const Node* node) {
+        // Empty subtrees count as zero, so a leaf has height one and equal child heights give
+        // balance zero.
         return node == nullptr ? 0 : node->height;
     }
 
