@@ -162,6 +162,8 @@ public:
 
     bool remove(const K& key) {
         bool removed = false;
+        // Deleting the root can return its only child or an empty tree. Capture the
+        // replacement just as a parent would.
         root = removeNode(root, key, removed);
         return removed;
     }
