@@ -66,6 +66,8 @@ private:
         }
 
         removed = true;
+        // A two-child removal moves the successor into this position. Detaching that successor
+        // costs no second decrement.
         --nodeCount;
 
         // Case 1 and 2: zero or one child.
