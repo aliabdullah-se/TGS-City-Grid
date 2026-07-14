@@ -25,6 +25,8 @@ private:
             return new Node(key, value);
         }
 
+        // Equality leaves the existing record in place. A caller supplying a different pointer
+        // retains it on failure.
         if (key < node->key)
             node->left = insertNode(
                 node->left, key, value, inserted);
