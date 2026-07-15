@@ -57,6 +57,8 @@ private:
             }
         }
 
+        // All chain nodes have moved to the replacement table. Only the old array of head
+        // pointers remains here.
         delete[] buckets;
         buckets = newBuckets;
         bucketCapacity = newCapacity;
