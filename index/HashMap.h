@@ -48,6 +48,8 @@ private:
             while (current != nullptr) {
                 // Save the old successor before relinking this node into its new bucket.
                 Node* next = current->next;
+                // Keys sharing an old bucket may separate under the new modulus. Recompute the
+                // index for each node.
                 int index = bucketIndex(
                     current->key, newCapacity);
 
