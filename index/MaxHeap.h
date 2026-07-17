@@ -132,6 +132,8 @@ public:
 
         --itemCount;
 
+        // After decrementing the count, itemCount is the old last index. Removing that element
+        // needs no replacement.
         if (index != itemCount) {
             items[index] = items[itemCount];
             items[itemCount] = nullptr;
