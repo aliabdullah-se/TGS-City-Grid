@@ -112,6 +112,8 @@ public:
             siftDown(0);
         }
 
+        // Clearing the vacated slot drops the heap reference. The caller can still use the
+        // returned record.
         items[itemCount] = nullptr;
         return result;
     }
