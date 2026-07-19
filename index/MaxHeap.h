@@ -32,6 +32,7 @@ private:
 
     void siftUp(int index) {
         while (index > 0) {
+            // The two children 2p + 1 and 2p + 2 both map back to p under integer division.
             int parent = (index - 1) / 2;
 
             if (!higher(items[index], items[parent]))
