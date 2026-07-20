@@ -22,6 +22,8 @@ private:
         int newCapacity = heapCapacity * 2;
         T* replacement = new T[newCapacity];
 
+        // Keeping the same array indices also keeps each parent-child relation, so resizing
+        // needs no heap rebuild.
         for (int i = 0; i < itemCount; ++i)
             replacement[i] = items[i];
 
