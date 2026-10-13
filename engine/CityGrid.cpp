@@ -240,6 +240,8 @@ bool CityGrid::run(const std::string& junctionPath, const std::string& incidentP
     loadJunctions(junctionFile, junctionPath);
     loadIncidents(incidentFile, incidentPath);
 
+    // Row-level errors allow the script to run against the accepted subset of both input
+    // files.
     executeScript(scriptFile);
     return true;
 }
