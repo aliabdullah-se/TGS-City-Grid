@@ -18,6 +18,8 @@ private:
 
     static std::string trim(const std::string& text);
     static bool blank(const std::string& text);
+    // The caller supplies room for needed strings. The returned flag describes the shape of
+    // the row before field validation.
     static bool fields(const std::string& line, int needed,
                        std::string result[]);
     static bool number(const std::string& text, int minimum,
