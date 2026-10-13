@@ -57,6 +57,8 @@ bool CityGrid::number(const std::string& text, int minimum, int maximum, int& re
         if (text[i] < '0' || text[i] > '9')
             return false;
 
+        // Accumulate in base ten even for zero-padded IDs so 007 and 7 resolve to the same
+        // key.
         value = value * 10 + (text[i] - '0');
     }
 
