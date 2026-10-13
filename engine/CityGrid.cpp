@@ -40,6 +40,8 @@ bool CityGrid::fields(const std::string& line, int needed, std::string result[])
         }
     }
 
+    // A short row may already have filled part of the array. Callers must ignore every output
+    // field on failure.
     return count == needed;
 }
 
