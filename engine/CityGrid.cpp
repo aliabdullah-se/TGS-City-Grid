@@ -194,6 +194,8 @@ void CityGrid::loadIncidents(std::ifstream& input, const std::string& filename) 
         incident->category = part[2];
         incident->severity = severity;
         incident->timestamp = timestamp;
+        // Loading an incident makes it searchable immediately. It joins the priority queue
+        // only after a REQUEST command.
         incident->status = "REPORTED";
 
         // BST owns the Incident object.
