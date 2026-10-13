@@ -10,6 +10,8 @@
 
 class CityGrid {
 private:
+    // Junctions live by value in the balanced tree, so callers can insert a temporary record
+    // from either input path.
     AVL<int, Junction> junctions;
     // The BST owns incident records. The hash index and priority queue borrow those pointers.
     BST<int, Incident> incidents;
