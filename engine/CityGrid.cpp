@@ -111,6 +111,8 @@ void CityGrid::loadJunctions(std::ifstream& input, const std::string& filename) 
             reason = "empty name";
         else if (!junctionType(part[2]))
             reason = "invalid type";
+        // Reject an existing key after parsing its numeric value so the first accepted
+        // junction keeps its name and type.
         else if (junctions.find(id) != nullptr)
             reason = "duplicate junction ID";
 
