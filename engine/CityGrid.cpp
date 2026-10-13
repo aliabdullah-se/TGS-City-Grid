@@ -70,6 +70,8 @@ bool CityGrid::number(const std::string& text, int minimum, int maximum, int& re
 }
 
 bool CityGrid::junctionType(const std::string& text) {
+    // Junction codes are case-sensitive. Field trimming removes padding but leaves lowercase
+    // letters unchanged.
     return text == "HOSPITAL" || text == "FIRE" || text == "POLICE" || text == "DEPOT" ||
            text == "PLAIN";
 }
