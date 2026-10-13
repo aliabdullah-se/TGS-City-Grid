@@ -16,6 +16,8 @@ std::string CityGrid::trim(const std::string& text) {
 }
 
 bool CityGrid::blank(const std::string& text) {
+    // Blank records and padded field values use the same whitespace rules so both loaders
+    // agree on what counts as empty.
     return trim(text).empty();
 }
 
