@@ -279,6 +279,7 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
 
     } else if (command == "PRIORITY_COUNT") {
 
+        // The queue size excludes incidents that have been reported but never requested.
         std::cout << "PENDING " << pending.size() << '\n';
 
     } else if (command == "HASH_STATS") {
