@@ -78,6 +78,8 @@ private:
 
         // Case 3: two children.
         Node* successor = nullptr;
+        // The least key in the right subtree exceeds every key on the left, preserving the
+        // search order after replacement.
         node->right = detachMin(node->right, successor);
 
         delete node->value;
