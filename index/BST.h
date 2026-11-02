@@ -145,6 +145,8 @@ public:
         return inserted;
     }
 
+    // The const qualifier protects the search structure. The returned pointer still permits
+    // updates to the stored record.
     V* find(const K& key) const {
         Node* current = root;
 
