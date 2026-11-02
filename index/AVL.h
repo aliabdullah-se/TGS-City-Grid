@@ -48,6 +48,8 @@ private:
         updateHeight(y);
         updateHeight(x);
 
+        // Return the promoted node so the caller can reconnect this entire subtree through its
+        // new root.
         return x;
     }
 
