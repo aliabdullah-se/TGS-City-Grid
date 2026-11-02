@@ -196,6 +196,8 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
         if (!number(word[1], 1, 999999999, id)) {
             reason = "invalid incident ID";
         } else {
+            // Single-record queries use the hash index while ordered listings use the tree
+            // containing the same records.
             Incident* incident = incidentIndex.find(id);
 
             if (incident == nullptr)
