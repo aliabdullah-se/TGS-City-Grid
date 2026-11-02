@@ -91,6 +91,8 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
     else if (wordCount != expected + 1)
         reason = "wrong argument count";
 
+    // Return before looking up positional arguments so missing fields cannot trigger
+    // misleading value errors.
     if (!reason.empty()) {
         std::cout << "ERROR line " << lineNumber << ": " << reason << '\n';
         return;
