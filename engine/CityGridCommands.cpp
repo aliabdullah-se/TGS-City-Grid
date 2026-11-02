@@ -43,6 +43,8 @@ void CityGrid::executeScript(std::ifstream& script) {
         if (line.empty() || line[0] == '#')
             continue;
 
+        // Echo before dispatch so even a rejected command appears directly above its
+        // diagnostic in the transcript.
         std::cout << "> " << line << '\n';
         executeCommand(line, lineNumber);
     }
