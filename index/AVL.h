@@ -27,6 +27,8 @@ private:
         int leftHeight = nodeHeight(node->left);
         int rightHeight = nodeHeight(node->right);
 
+        // A node extends the longer child path by one level, including the leaf case where
+        // both child heights are zero.
         node->height = 1 + (leftHeight > rightHeight ? leftHeight : rightHeight);
     }
 
