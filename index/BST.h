@@ -48,6 +48,8 @@ private:
     }
 
     Node* removeNode(Node* node, const K& key, bool& removed) {
+        // A search that reaches an empty branch leaves the removal flag and tree size
+        // untouched.
         if (node == nullptr)
             return nullptr;
 
