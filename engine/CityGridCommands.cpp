@@ -175,6 +175,8 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
         else if (junctions.find(junctionId) == nullptr)
             reason = "junction " + std::to_string(junctionId) + " not found";
 
+        // Keep both registries unchanged until the new ID and its referenced junction have
+        // passed every check.
         if (reason.empty()) {
             Incident* incident = new Incident;
 
