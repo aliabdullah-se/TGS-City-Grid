@@ -232,6 +232,8 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
             if (incident == nullptr) {
                 reason = "incident " + std::to_string(id) + " not found";
             } else if (command == "INC_CLOSE") {
+                // Closing is allowed in either state. Only another request for an already
+                // pending incident is rejected below.
                 closeIncident(id);
 
                 std::cout << "INCIDENT CLOSED " << id << '\n';
