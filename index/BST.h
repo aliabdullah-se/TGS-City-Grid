@@ -122,6 +122,8 @@ private:
         destroy(node->left);
         destroy(node->right);
 
+        // Destruction owns two allocations per entry because the node stores its record
+        // through a pointer.
         delete node->value;
         delete node;
     }
