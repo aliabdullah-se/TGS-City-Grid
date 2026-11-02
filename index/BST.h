@@ -43,6 +43,8 @@ private:
             return remaining;
         }
 
+        // Reattach the remaining subtree on the way back up so ancestors retain every key
+        // except the detached minimum.
         node->left = detachMin(node->left, smallest);
         return node;
     }
