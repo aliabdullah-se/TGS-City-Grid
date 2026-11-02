@@ -127,6 +127,7 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
         if (!number(word[1], 1, 999999999, id)) {
             reason = "invalid junction ID";
         } else {
+            // A valid numeric ID can still be absent when its input row failed validation.
             const Junction* junction = junctions.find(id);
 
             if (junction == nullptr)
