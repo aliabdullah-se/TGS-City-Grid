@@ -111,6 +111,8 @@ private:
         if (node == nullptr)
             return;
 
+        // Visiting the left subtree first preserves ascending key order even when insertion
+        // has rotated the tree.
         traverseInOrder(node->left, visit);
         visit(node->key, node->value);
         traverseInOrder(node->right, visit);
