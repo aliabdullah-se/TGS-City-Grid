@@ -15,6 +15,8 @@ private:
     Node* root;
     int nodeCount;
 
+    // Sorted insertions can produce a single chain, making recursion depth proportional to the
+    // number of records.
     Node* insertNode(Node* node, const K& key, V* value, bool& inserted) {
         if (node == nullptr) {
             inserted = true;
