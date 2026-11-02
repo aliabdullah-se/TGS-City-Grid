@@ -86,6 +86,8 @@ private:
         updateHeight(node);
         int balance = balanceFactor(node);
 
+        // A height difference above one guarantees a left child exists before the rotation
+        // code inspects its key.
         if (balance > 1) {
             // A key inserted to the right of the left child forms a bend.
             // Rotate that child first so the root rotation handles a straight chain.
