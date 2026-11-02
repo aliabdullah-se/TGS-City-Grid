@@ -144,6 +144,8 @@ public:
         destroy(root);
     }
 
+    // A shallow copy would share the root and cause both destructors to reclaim the same
+    // nodes.
     AVL(const AVL&) = delete;
     AVL& operator=(const AVL&) = delete;
 
