@@ -105,6 +105,8 @@ void CityGrid::executeCommand(const std::string& line, int lineNumber) {
 
         if (!number(word[1], 1, 999999999, id))
             reason = "invalid junction ID";
+        // Reserve the pipe for the junction file's field separator even when a name arrives
+        // through the command parser.
         else if (word[2].find('|') != std::string::npos)
             reason = "invalid name";
         else if (!junctionType(word[3]))
