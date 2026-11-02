@@ -108,6 +108,8 @@ public:
             current = current->next;
         }
 
+        // Link the previous bucket head into the new node before replacing it so earlier
+        // collisions remain reachable.
         buckets[index] = new Node(
             key, value, buckets[index]);
 
