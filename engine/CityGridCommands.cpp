@@ -18,6 +18,8 @@ void CityGrid::closeIncident(int id) {
     // lookup.
     Incident* incident = incidentIndex.find(id);
 
+    // A reported incident has no heap entry. Only pending incidents require a search through
+    // the queue during closure.
     if (incident->status == "PENDING")
         pending.removeById(id);
 
