@@ -64,6 +64,8 @@ bool CityGrid::number(const std::string& text,
     if (value < minimum || value > maximum)
         return false;
 
+    // Commit the value only after both syntax and range checks pass.
+    // A failed conversion leaves the caller's previous result untouched.
     result = value;
     return true;
 }
