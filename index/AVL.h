@@ -84,6 +84,8 @@ private:
         int balance = balanceFactor(node);
 
         if (balance > 1) {
+            // A key inserted to the right of the left child forms a bend.
+            // Rotate that child first so the root rotation handles a straight chain.
             if (key > node->left->key)
                 node->left = rotateLeft(node->left);
 
