@@ -112,6 +112,8 @@ private:
                                  Visitor& visit) {
         if (node == nullptr) return;
 
+        // Recording the root before either subtree makes different insertion
+        // shapes visible even when their sorted key lists are identical.
         visit(node->key, node->value);
         traversePreOrder(node->left, visit);
         traversePreOrder(node->right, visit);
