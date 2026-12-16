@@ -89,6 +89,8 @@ public:
         int index = bucketIndex(key, bucketCapacity);
         Node* current = buckets[index];
 
+        // Distinct keys can share this bucket. Check the entire chain for
+        // the key before adding a new head or changing the entry count.
         while (current != nullptr) {
             if (current->key == key)
                 return false;
