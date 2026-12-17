@@ -32,6 +32,7 @@ void CityGrid::executeScript(std::ifstream& script) {
     int lineNumber = 0;
 
     while (std::getline(script, line)) {
+        // Count physical lines first so diagnostics include skipped blank lines and comments.
         ++lineNumber;
 
         if (!line.empty() && line[line.size() - 1] == '\r')
