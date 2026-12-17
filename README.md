@@ -15,6 +15,13 @@ A command-driven C++17 emergency incident management system that maintains city 
 | **Course / term** | Data Structures · Fall 2026 |
 | **Assignment** | Assignment 4 — TGS CityGrid, Phase 1 |
 
+## Start here
+
+- [Build and run](#build-and-run) shows the C++17 command and argument order.
+- [Commands](#command-reference) lists the operations accepted by the script parser.
+- [Test fixtures](tests/README.md) gives a repeatable check against the worked example.
+- [Coursework reference](docs/reference/README.md) links the archived project snapshot.
+
 ## Overview
 
 CityGrid simulates an emergency reporting desk. Operators can register city junctions, report incidents, search active records, request priority handling, inspect the next emergency, serve incidents, and close records. The system reads two data files and then a script of commands; it produces a strictly formatted console transcript. This phase does **not** implement roads, routing, graph traversal, or vehicle dispatch.
