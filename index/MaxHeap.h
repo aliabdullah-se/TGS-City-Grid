@@ -131,6 +131,7 @@ public:
             items[index] = items[itemCount];
             items[itemCount] = nullptr;
 
+            // The moved item rises if it outranks its parent. Otherwise repair toward its children.
             if (index > 0 &&
                 higher(items[index],
                        items[(index - 1) / 2])) {
