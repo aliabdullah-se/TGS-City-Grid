@@ -8,6 +8,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    // Pass the paths in load order so the engine can open the two inputs before the script.
     CityGrid app;
 
     if (!app.run(argv[1], argv[2], argv[3]))
