@@ -43,6 +43,7 @@ bool CityGrid::fields(const std::string& line, int needed,
 bool CityGrid::number(const std::string& text,
                       int minimum, int maximum,
                       int& result) {
+    // At most nine decimal digits fit the parser's assignment range before field-specific checks.
     if (text.empty() || text.size() > 9)
         return false;
 
