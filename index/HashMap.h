@@ -44,6 +44,7 @@ private:
             Node* current = buckets[i];
 
             while (current != nullptr) {
+                // Save the old successor before relinking this node into its new bucket.
                 Node* next = current->next;
                 int index = bucketIndex(
                     current->key, newCapacity);
