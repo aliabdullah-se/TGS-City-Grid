@@ -17,5 +17,6 @@ inline bool higherPriority(const Incident* a, const Incident* b) {
     if (a->timestamp != b->timestamp)
         return a->timestamp < b->timestamp;
 
+    // Stable priority for equal severity and time comes from the smallest incident ID.
     return a->id < b->id;
 }
