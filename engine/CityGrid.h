@@ -11,6 +11,7 @@
 class CityGrid {
 private:
     AVL<int, Junction> junctions;
+    // The BST owns incident records. The hash index and priority queue borrow those pointers.
     BST<int, Incident> incidents;
     HashMap<int, Incident> incidentIndex;
     MaxHeap<Incident*> pending;
@@ -36,6 +37,7 @@ private:
     static void printJunction(const Junction& junction);
     static void printIncident(const Incident& incident);
     void closeIncident(int id);
+
 public:
     bool run(const std::string& junctionPath,
              const std::string& incidentPath,
