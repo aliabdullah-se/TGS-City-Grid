@@ -54,6 +54,7 @@ private:
         y->left = x;
         x->right = middle;
 
+        // Update the lower node before the new root uses its height.
         updateHeight(x);
         updateHeight(y);
 
