@@ -38,6 +38,7 @@ private:
     static Node* detachMin(Node* node, Node*& smallest) {
         if (node->left == nullptr) {
             smallest = node;
+            // The minimum has no left child. Its right child fills the gap left by detaching it.
             Node* remaining = node->right;
             node->right = nullptr;
             return remaining;
