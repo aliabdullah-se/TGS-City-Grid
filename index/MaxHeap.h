@@ -87,6 +87,8 @@ public:
         items[itemCount] = value;
         ++itemCount;
 
+        // Appending at the end preserves the complete tree shape. The new
+        // leaf has no children, so only its path toward the root can be out of order.
         siftUp(itemCount - 1);
     }
 
