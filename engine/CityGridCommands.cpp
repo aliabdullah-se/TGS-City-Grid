@@ -56,6 +56,7 @@ void CityGrid::executeCommand(
     std::string token;
     int wordCount = 0;
 
+    // Store only usable fields, but count every token to detect extra arguments.
     while (input >> token) {
         if (wordCount < 6)
             word[wordCount] = token;
