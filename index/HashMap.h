@@ -57,6 +57,8 @@ private:
                 int index = bucketIndex(
                     current->key, newCapacity);
 
+                // Prepending can reverse a collision chain during growth. Lookups depend only
+                // on keys and remain order-independent.
                 current->next = newBuckets[index];
                 newBuckets[index] = current;
                 current = next;
