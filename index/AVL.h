@@ -142,6 +142,7 @@ public:
         return inserted;
     }
 
+    // The returned pointer refers to the value stored in the tree node.
     const V* find(const K& key) const {
         const Node* current = root;
 
