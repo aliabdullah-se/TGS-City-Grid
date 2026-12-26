@@ -127,6 +127,7 @@ public:
 
         while (current != nullptr) {
             if (current->key == key) {
+                // Replace the bucket head or relink its predecessor to keep the remaining chain reachable.
                 if (previous == nullptr)
                     buckets[index] = current->next;
                 else
