@@ -39,6 +39,8 @@ private:
             // The two children 2p + 1 and 2p + 2 both map back to p under integer division.
             int parent = (index - 1) / 2;
 
+            // Once the candidate stops outranking its parent, the rest of the ancestor chain
+            // already satisfies heap order.
             if (!higher(items[index], items[parent]))
                 break;
 
