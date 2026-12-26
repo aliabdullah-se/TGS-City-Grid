@@ -23,6 +23,7 @@ bool CityGrid::fields(const std::string& line, int needed,
     std::string::size_type start = 0;
     int count = 0;
 
+    // Treat the end of the line as a delimiter so the last field is captured.
     for (std::string::size_type i = 0;
          i <= line.size(); ++i) {
 
