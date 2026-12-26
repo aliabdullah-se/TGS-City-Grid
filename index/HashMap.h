@@ -34,6 +34,8 @@ private:
     }
 
     static int nextPrime(int minimum) {
+        // An already prime lower bound is a valid capacity, so test it before advancing the
+        // candidate.
         while (!isPrime(minimum))
             ++minimum;
 
