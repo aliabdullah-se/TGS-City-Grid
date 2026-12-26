@@ -7,6 +7,7 @@ struct Incident {
     std::string category;
     int severity = 0;
     int timestamp = 0;
+    // REQUEST can move a reported incident into the pending priority queue.
     std::string status = "REPORTED";
 };
 
