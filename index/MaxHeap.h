@@ -53,6 +53,8 @@ private:
             int right = 2 * index + 2;
             int best = index;
 
+            // A complete tree can have a final parent with only a left child, so each child
+            // needs its own bounds check.
             if (left < itemCount &&
                 higher(items[left], items[best]))
                 best = left;
