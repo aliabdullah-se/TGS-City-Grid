@@ -39,6 +39,7 @@ private:
     void closeIncident(int id);
 
 public:
+    // False means an input file could not be opened. Per-command diagnostics are printed during the run.
     bool run(const std::string& junctionPath,
              const std::string& incidentPath,
              const std::string& scriptPath);
