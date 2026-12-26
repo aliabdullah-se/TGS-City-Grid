@@ -110,6 +110,8 @@ public:
         if (itemCount == 0)
             return nullptr;
 
+        // Save the root pointer before moving the final entry into its slot so callers receive
+        // the incident that won priority.
         T result = items[0];
         --itemCount;
 
