@@ -92,6 +92,8 @@ public:
         delete[] buckets;
     }
 
+    // Sharing the bucket table through a default copy would also share ownership of every
+    // collision chain.
     HashMap(const HashMap&) = delete;
     HashMap& operator=(const HashMap&) = delete;
 
