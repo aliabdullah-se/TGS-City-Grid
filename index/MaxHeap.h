@@ -103,6 +103,7 @@ public:
         --itemCount;
 
         if (itemCount > 0) {
+            // Move the last active pointer to the root, then sift it down to restore priority order.
             items[0] = items[itemCount];
             siftDown(0);
         }
