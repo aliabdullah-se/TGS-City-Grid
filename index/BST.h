@@ -95,6 +95,7 @@ private:
     }
 
     template <typename Visitor>
+    // Visiting the left subtree before the current node yields increasing keys.
     static void traverseInOrder(const Node* node,
                                 Visitor& visit) {
         if (node == nullptr) return;
