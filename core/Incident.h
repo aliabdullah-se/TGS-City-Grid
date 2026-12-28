@@ -15,6 +15,8 @@ inline bool higherPriority(const Incident* a, const Incident* b) {
     if (a->severity != b->severity)
         return a->severity > b->severity;
 
+    // For equal severity the smaller timestamp wins. A newer report
+    // with a smaller ID still waits behind an older one.
     if (a->timestamp != b->timestamp)
         return a->timestamp < b->timestamp;
 
