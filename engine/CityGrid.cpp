@@ -31,6 +31,8 @@ bool CityGrid::fields(const std::string& line, int needed,
             if (count >= needed)
                 return false;
 
+            // Adjacent separators produce a zero-length field. Keeping its slot
+            // prevents later values from sliding into the wrong columns.
             result[count++] =
                 trim(line.substr(start, i - start));
 
