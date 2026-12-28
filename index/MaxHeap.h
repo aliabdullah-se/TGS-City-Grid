@@ -52,6 +52,8 @@ private:
                 higher(items[left], items[best]))
                 best = left;
 
+            // Compare the right child with the best candidate so far. Comparing
+            // only with the parent could bury a higher-priority left child.
             if (right < itemCount &&
                 higher(items[right], items[best]))
                 best = right;
