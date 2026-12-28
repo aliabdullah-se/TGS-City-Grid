@@ -198,6 +198,18 @@ Every test folder contains `junctions.txt`, `incidents.txt`, `script.txt`, and `
 
 To run a single fixture in PowerShell, use its three input files and compare the output with `expected_output.txt`. The project has at least two targeted tests for each of Modules 1–4.
 
+### Choose a regression case
+
+Start with the [worked command script](tests/test10_worked_example/script.txt) and its [expected transcript](tests/test10_worked_example/expected_output.txt). Each directory contains its own input files. Keep those inputs together when repeating a case.
+
+| Behavior | Fixture directories |
+| --- | --- |
+| Junction ordering | [avl rotations](tests/test01_avl_rotations) · [avl balancing](tests/test02_avl_balancing) |
+| Incident deletion | [bst deletion](tests/test03_bst_deletion) · [bst empty root](tests/test04_bst_empty_root) |
+| Hash collisions and growth | [hash collision](tests/test05_hash_collision) · [hash resize](tests/test06_hash_resize) |
+| Dispatch priority | [heap priority](tests/test07_heap_priority) · [heap edge cases](tests/test08_heap_edge_cases) |
+| Invalid input | [loader validation](tests/test09_loader_validation) · [command errors](tests/test11_command_errors) |
+
 ## Submission requirements
 
 The assignment expects a single ZIP named **`25L-3022_DS_Assignment4.zip`** containing `core/`, `index/`, `engine/`, `tests/`, and this `README.md` at its root. **Do not include** compiled executables, `.o` / `.obj` files, `.git/`, or other build artifacts.
