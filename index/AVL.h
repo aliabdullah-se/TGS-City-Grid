@@ -38,6 +38,8 @@ private:
         Node* x = y->left;
         Node* middle = x->right;
 
+        // Every key in middle falls between x and y. Moving that subtree
+        // from the right of x to the left of y preserves the in-order sequence.
         x->right = y;
         y->left = middle;
 
