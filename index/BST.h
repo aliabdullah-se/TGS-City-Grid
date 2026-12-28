@@ -90,6 +90,8 @@ private:
         node->key = successor->key;
         node->value = successor->value;
 
+        // The replacement node now references the surviving record. Only
+        // the detached wrapper can be freed without invalidating other indexes.
         delete successor;
         return node;
     }
