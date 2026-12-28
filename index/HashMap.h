@@ -23,6 +23,8 @@ private:
     static bool isPrime(int number) {
         if (number < 2) return false;
 
+        // For a positive divisor, this bound tests through the square root
+        // without forming a potentially overflowing product d * d.
         for (int d = 2; d <= number / d; ++d) {
             if (number % d == 0) return false;
         }
