@@ -89,6 +89,8 @@ void CityGrid::executeCommand(
 
     std::string reason;
 
+    // An unknown verb has no argument contract. Only recognized verbs
+    // can be checked against expected, which excludes the verb itself.
     if (expected < 0)
         reason = "unknown command " + command;
     else if (wordCount != expected + 1)
