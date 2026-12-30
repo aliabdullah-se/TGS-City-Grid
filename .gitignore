@@ -1,4 +1,40 @@
 /citygrid
-*.exe
+*.[eE][xX][eE]
 *.o
 *.obj
+
+# Local executables and desktop files
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
+*.lnk
+
+# Editor state and temporary files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+.idea/workspace.xml
+.vs/
+*.suo
+*.user
+
+# Local builds and compiler output
+/build/
+*.pdb
+*.ilk
+*.idb
+*.gch
+*.pch
+*.dmp
+*.dll
+*.a
+*.lib
+*.exp
+*.sln.docstates
+tempCodeRunnerFile.cpp
+
+# Project-specific local output
+/citygrid.exe
+/actual_output.txt
