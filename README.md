@@ -1,10 +1,12 @@
 # TGS CityGrid
 
+![Junctions · AVL directory  /  Incidents · BST and hash table  /  Priority queue · Binary max-heap](.github/images/guide.svg)
+
 **CityGrid Operations Center — Data Structures Assignment 4, Phase 1**
 
-A command-driven C++17 emergency incident management system that maintains city junctions, registers incidents, and processes emergency requests by priority. Built with four manually implemented data structures—**AVL Tree, Binary Search Tree, Hash Table, and Binary Max-Heap**—without STL containers.
+[**Download the Windows build and fixtures**](https://github.com/aliabdullah-se/TGS-City-Grid/releases/tag/v1.0.0)
 
-![Language](https://img.shields.io/badge/Language-C%2B%2B17-blue) ![Project](https://img.shields.io/badge/Project-DSA%20Phase%201-374151) ![Implementation](https://img.shields.io/badge/Data%20Structures-Manual-2f855a)
+A command-driven C++17 emergency incident management system that maintains city junctions, registers incidents, and processes emergency requests by priority. Built with four manually implemented data structures—**AVL Tree, Binary Search Tree, Hash Table, and Binary Max-Heap**—without STL containers.
 
 | | |
 |---|---|
@@ -21,6 +23,12 @@ A command-driven C++17 emergency incident management system that maintains city 
 - [Commands](#command-reference) lists the operations accepted by the script parser.
 - [Test fixtures](tests/README.md) gives a repeatable check against the worked example.
 - [Coursework reference](docs/reference/README.md) links the archived project snapshot.
+
+## Read a dispatch decision
+
+In the [worked example](tests/test10_worked_example/), incidents 101 and 103 both have severity 5. Incident 103 has timestamp 900, earlier than 101 at 1000. The first `PRIORITY_NEXT` therefore reports 103. After `INC_CLOSE 103`, the next query reports 101.
+
+Compare the [command script](tests/test10_worked_example/script.txt) with the [expected transcript](tests/test10_worked_example/expected_output.txt), then inspect the ordering in [MaxHeap.h](index/MaxHeap.h).
 
 ## Overview
 
