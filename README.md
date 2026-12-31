@@ -28,6 +28,17 @@ A command-driven C++17 emergency incident management system that maintains city 
 
 In the [worked example](tests/test10_worked_example/), incidents 101 and 103 both have severity 5. Incident 103 has timestamp 900, earlier than 101 at 1000. The first `PRIORITY_NEXT` therefore reports 103. After `INC_CLOSE 103`, the next query reports 101.
 
+```text
+> PRIORITY_NEXT
+INCIDENT 103 junction=2 category=MEDICAL severity=5 time=900 status=PENDING
+...
+> INC_CLOSE 103
+INCIDENT CLOSED 103
+...
+> PRIORITY_NEXT
+INCIDENT 101 junction=1 category=MEDICAL severity=5 time=1000 status=PENDING
+```
+
 Compare the [command script](tests/test10_worked_example/script.txt) with the [expected transcript](tests/test10_worked_example/expected_output.txt), then inspect the ordering in [MaxHeap.h](index/MaxHeap.h).
 
 ## Overview
@@ -88,6 +99,10 @@ On Windows PowerShell, for example:
 ```powershell
 .\citygrid.exe tests\test10_worked_example\junctions.txt tests\test10_worked_example\incidents.txt tests\test10_worked_example\script.txt
 ```
+
+CityGrid prints input paths exactly as you pass them. To match `expected_output.txt`, run from inside a fixture folder with bare filenames, as shown in the [test guide](tests/README.md).
+
+If the program crashes as soon as it starts in Git Bash, Windows may be loading `libstdc++-6.dll` from a different MinGW installation. Put your compiler's `bin` folder first on `PATH`, or add `-static` to a local build.
 
 All output goes to standard output; there is no keyboard input. The program returns exit code `1` for invalid argument count or input-file opening failure, and `0` after normal execution.
 
