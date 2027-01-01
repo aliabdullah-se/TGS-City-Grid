@@ -9,16 +9,13 @@ private:
         Node* left;
         Node* right;
 
-        Node(const K& k, V* v)
-            : key(k), value(v),
-              left(nullptr), right(nullptr) {}
+        Node(const K& k, V* v) : key(k), value(v), left(nullptr), right(nullptr) {}
     };
 
     Node* root;
     int nodeCount;
 
-    Node* insertNode(Node* node, const K& key,
-                     V* value, bool& inserted) {
+    Node* insertNode(Node* node, const K& key, V* value, bool& inserted) {
         if (node == nullptr) {
             inserted = true;
             ++nodeCount;
@@ -28,11 +25,9 @@ private:
         // Equality leaves the existing record in place. A caller supplying a different pointer
         // retains it on failure.
         if (key < node->key)
-            node->left = insertNode(
-                node->left, key, value, inserted);
+            node->left = insertNode(node->left, key, value, inserted);
         else if (key > node->key)
-            node->right = insertNode(
-                node->right, key, value, inserted);
+            node->right = insertNode(node->right, key, value, inserted);
 
         return node;
     }
@@ -52,20 +47,17 @@ private:
         return node;
     }
 
-    Node* removeNode(Node* node, const K& key,
-                     bool& removed) {
+    Node* removeNode(Node* node, const K& key, bool& removed) {
         if (node == nullptr)
             return nullptr;
 
         if (key < node->key) {
-            node->left = removeNode(
-                node->left, key, removed);
+            node->left = removeNode(node->left, key, removed);
             return node;
         }
 
         if (key > node->key) {
-            node->right = removeNode(
-                node->right, key, removed);
+            node->right = removeNode(node->right, key, removed);
             return node;
         }
 
@@ -75,11 +67,9 @@ private:
         --nodeCount;
 
         // Case 1 and 2: zero or one child.
-        if (node->left == nullptr ||
-            node->right == nullptr) {
+        if (node->left == nullptr || node->right == nullptr) {
 
-            Node* child = node->left != nullptr
-                        ? node->left : node->right;
+            Node* child = node->left != nullptr ? node->left : node->right;
 
             delete node->value;
             delete node;
@@ -104,9 +94,9 @@ private:
 
     template <typename Visitor>
     // Visiting the left subtree before the current node yields increasing keys.
-    static void traverseInOrder(const Node* node,
-                                Visitor& visit) {
-        if (node == nullptr) return;
+    static void traverseInOrder(const Node* node, Visitor& visit) {
+        if (node == nullptr)
+            return;
 
         traverseInOrder(node->left, visit);
         visit(node->key, node->value);
@@ -114,9 +104,9 @@ private:
     }
 
     template <typename Visitor>
-    static void traversePreOrder(const Node* node,
-                                 Visitor& visit) {
-        if (node == nullptr) return;
+    static void traversePreOrder(const Node* node, Visitor& visit) {
+        if (node == nullptr)
+            return;
 
         // Recording the root before either subtree makes different insertion
         // shapes visible even when their sorted key lists are identical.
@@ -126,7 +116,8 @@ private:
     }
 
     static void destroy(Node* node) {
-        if (node == nullptr) return;
+        if (node == nullptr)
+            return;
 
         destroy(node->left);
         destroy(node->right);
@@ -161,8 +152,7 @@ public:
             if (key == current->key)
                 return current->value;
 
-            current = key < current->key
-                    ? current->left : current->right;
+            current = key < current->key ? current->left : current->right;
         }
 
         return nullptr;
