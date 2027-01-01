@@ -3,17 +3,14 @@
 #include <sstream>
 
 void CityGrid::printJunction(const Junction& junction) {
-    std::cout << "JUNCTION " << junction.id << ' '
-              << junction.name << ' ' << junction.type << '\n';
+    std::cout << "JUNCTION " << junction.id << ' ' << junction.name << ' ' << junction.type
+              << '\n';
 }
 
 void CityGrid::printIncident(const Incident& incident) {
-    std::cout << "INCIDENT " << incident.id
-              << " junction=" << incident.junctionId
-              << " category=" << incident.category
-              << " severity=" << incident.severity
-              << " time=" << incident.timestamp
-              << " status=" << incident.status << '\n';
+    std::cout << "INCIDENT " << incident.id << " junction=" << incident.junctionId
+              << " category=" << incident.category << " severity=" << incident.severity
+              << " time=" << incident.timestamp << " status=" << incident.status << '\n';
 }
 
 void CityGrid::closeIncident(int id) {
@@ -51,8 +48,7 @@ void CityGrid::executeScript(std::ifstream& script) {
     }
 }
 
-void CityGrid::executeCommand(
-    const std::string& line, int lineNumber) {
+void CityGrid::executeCommand(const std::string& line, int lineNumber) {
 
     // Command arguments end at whitespace. Quotes do not group a multiword name in this
     // parser.
@@ -75,20 +71,14 @@ void CityGrid::executeCommand(
         expected = 3;
     else if (command == "CITY_FIND")
         expected = 1;
-    else if (command == "CITY_LIST" ||
-             command == "CITY_PREORDER")
+    else if (command == "CITY_LIST" || command == "CITY_PREORDER")
         expected = 0;
     else if (command == "INC_REPORT")
         expected = 5;
-    else if (command == "INC_FIND" ||
-             command == "INC_CLOSE" ||
-             command == "REQUEST")
+    else if (command == "INC_FIND" || command == "INC_CLOSE" || command == "REQUEST")
         expected = 1;
-    else if (command == "INC_LIST" ||
-             command == "INC_PREORDER" ||
-             command == "PRIORITY_NEXT" ||
-             command == "PRIORITY_SERVE" ||
-             command == "PRIORITY_COUNT" ||
+    else if (command == "INC_LIST" || command == "INC_PREORDER" || command == "PRIORITY_NEXT" ||
+             command == "PRIORITY_SERVE" || command == "PRIORITY_COUNT" ||
              command == "HASH_STATS")
         expected = 0;
 
@@ -102,8 +92,7 @@ void CityGrid::executeCommand(
         reason = "wrong argument count";
 
     if (!reason.empty()) {
-        std::cout << "ERROR line " << lineNumber
-                  << ": " << reason << '\n';
+        std::cout << "ERROR line " << lineNumber << ": " << reason << '\n';
         return;
     }
 
@@ -141,8 +130,7 @@ void CityGrid::executeCommand(
             const Junction* junction = junctions.find(id);
 
             if (junction == nullptr)
-                reason = "junction " + std::to_string(id)
-                         + " not found";
+                reason = "junction " + std::to_string(id) + " not found";
             else
                 printJunction(*junction);
         }
@@ -153,10 +141,7 @@ void CityGrid::executeCommand(
 
         // Visiting junctions in key order keeps CITY_LIST independent of AVL rotations.
         junctions.inOrder(
-            [](const int&, const Junction& junction) {
-                printJunction(junction);
-            }
-        );
+            [](const int&, const Junction& junction) { printJunction(junction); });
 
     } else if (command == "CITY_PREORDER") {
 
@@ -168,10 +153,7 @@ void CityGrid::executeCommand(
             std::cout << " EMPTY";
         } else {
             junctions.preOrder(
-                [](const int& key, const Junction&) {
-                    std::cout << ' ' << key;
-                }
-            );
+                [](const int& key, const Junction&) { std::cout << ' ' << key; });
         }
 
         std::cout << '\n';
@@ -180,21 +162,18 @@ void CityGrid::executeCommand(
 
         if (!number(word[1], 1, 999999999, id))
             reason = "invalid incident ID";
-        else if (!number(word[2], 1, 999999999,
-                         junctionId))
+        else if (!number(word[2], 1, 999999999, junctionId))
             reason = "invalid junction ID";
         else if (!incidentCategory(word[3]))
             reason = "invalid category";
         else if (!number(word[4], 1, 5, severity))
             reason = "invalid severity";
-        else if (!number(word[5], 0, 999999999,
-                         timestamp))
+        else if (!number(word[5], 0, 999999999, timestamp))
             reason = "invalid timestamp";
         else if (incidentIndex.find(id) != nullptr)
             reason = "duplicate incident ID";
         else if (junctions.find(junctionId) == nullptr)
-            reason = "junction " + std::to_string(junctionId)
-                     + " not found";
+            reason = "junction " + std::to_string(junctionId) + " not found";
 
         if (reason.empty()) {
             Incident* incident = new Incident;
@@ -220,8 +199,7 @@ void CityGrid::executeCommand(
             Incident* incident = incidentIndex.find(id);
 
             if (incident == nullptr)
-                reason = "incident " + std::to_string(id)
-                         + " not found";
+                reason = "incident " + std::to_string(id) + " not found";
             else
                 printIncident(*incident);
         }
@@ -230,11 +208,7 @@ void CityGrid::executeCommand(
 
         std::cout << "INCIDENTS " << incidents.size() << '\n';
 
-        incidents.inOrder(
-            [](const int&, Incident* incident) {
-                printIncident(*incident);
-            }
-        );
+        incidents.inOrder([](const int&, Incident* incident) { printIncident(*incident); });
 
     } else if (command == "INC_PREORDER") {
 
@@ -243,17 +217,12 @@ void CityGrid::executeCommand(
         if (incidents.size() == 0) {
             std::cout << " EMPTY";
         } else {
-            incidents.preOrder(
-                [](const int& key, Incident*) {
-                    std::cout << ' ' << key;
-                }
-            );
+            incidents.preOrder([](const int& key, Incident*) { std::cout << ' ' << key; });
         }
 
         std::cout << '\n';
 
-    } else if (command == "INC_CLOSE" ||
-               command == "REQUEST") {
+    } else if (command == "INC_CLOSE" || command == "REQUEST") {
 
         if (!number(word[1], 1, 999999999, id)) {
             reason = "invalid incident ID";
@@ -261,24 +230,20 @@ void CityGrid::executeCommand(
             Incident* incident = incidentIndex.find(id);
 
             if (incident == nullptr) {
-                reason = "incident " + std::to_string(id)
-                         + " not found";
+                reason = "incident " + std::to_string(id) + " not found";
             } else if (command == "INC_CLOSE") {
                 closeIncident(id);
 
-                std::cout << "INCIDENT CLOSED "
-                          << id << '\n';
+                std::cout << "INCIDENT CLOSED " << id << '\n';
             } else if (incident->status == "PENDING") {
-                reason = "incident " + std::to_string(id)
-                         + " is already PENDING";
+                reason = "incident " + std::to_string(id) + " is already PENDING";
             } else {
                 // The heap and registry refer to the same record. A later REQUEST sees this
                 // state before it can enqueue a duplicate.
                 incident->status = "PENDING";
                 pending.insert(incident);
 
-                std::cout << "INCIDENT PENDING "
-                          << id << '\n';
+                std::cout << "INCIDENT PENDING " << id << '\n';
             }
         }
 
@@ -309,8 +274,7 @@ void CityGrid::executeCommand(
             incidentIndex.remove(servedId);
             incidents.remove(servedId);
 
-            std::cout << "INCIDENT SERVED "
-                      << servedId << '\n';
+            std::cout << "INCIDENT SERVED " << servedId << '\n';
         }
 
     } else if (command == "PRIORITY_COUNT") {
@@ -321,14 +285,11 @@ void CityGrid::executeCommand(
 
         // Capacity counts buckets, including empty ones. Size counts individual incidents
         // across all chains.
-        std::cout << "HASH capacity="
-                  << incidentIndex.capacity()
-                  << " size="
-                  << incidentIndex.size() << '\n';
+        std::cout << "HASH capacity=" << incidentIndex.capacity()
+                  << " size=" << incidentIndex.size() << '\n';
     }
 
     if (!reason.empty()) {
-        std::cout << "ERROR line " << lineNumber
-                  << ": " << reason << '\n';
+        std::cout << "ERROR line " << lineNumber << ": " << reason << '\n';
     }
 }
