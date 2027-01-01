@@ -11,8 +11,7 @@ private:
         Node* right;
 
         Node(const K& k, const V& v)
-            : key(k), value(v), height(1),
-              left(nullptr), right(nullptr) {}
+            : key(k), value(v), height(1), left(nullptr), right(nullptr) {}
     };
 
     Node* root;
@@ -28,8 +27,7 @@ private:
         int leftHeight = nodeHeight(node->left);
         int rightHeight = nodeHeight(node->right);
 
-        node->height = 1 + (leftHeight > rightHeight
-                            ? leftHeight : rightHeight);
+        node->height = 1 + (leftHeight > rightHeight ? leftHeight : rightHeight);
     }
 
     static int balanceFactor(const Node* node) {
@@ -67,8 +65,7 @@ private:
         return y;
     }
 
-    Node* insertNode(Node* node, const K& key,
-                     const V& value, bool& inserted) {
+    Node* insertNode(Node* node, const K& key, const V& value, bool& inserted) {
         // Only reaching a missing child marks an insertion. An equal key leaves the original
         // value and count intact.
         if (node == nullptr) {
@@ -78,11 +75,9 @@ private:
         }
 
         if (key < node->key)
-            node->left = insertNode(
-                node->left, key, value, inserted);
+            node->left = insertNode(node->left, key, value, inserted);
         else if (key > node->key)
-            node->right = insertNode(
-                node->right, key, value, inserted);
+            node->right = insertNode(node->right, key, value, inserted);
         else
             return node;
 
@@ -112,9 +107,9 @@ private:
     }
 
     template <typename Visitor>
-    static void traverseInOrder(const Node* node,
-                                Visitor& visit) {
-        if (node == nullptr) return;
+    static void traverseInOrder(const Node* node, Visitor& visit) {
+        if (node == nullptr)
+            return;
 
         traverseInOrder(node->left, visit);
         visit(node->key, node->value);
@@ -122,9 +117,9 @@ private:
     }
 
     template <typename Visitor>
-    static void traversePreOrder(const Node* node,
-                                 Visitor& visit) {
-        if (node == nullptr) return;
+    static void traversePreOrder(const Node* node, Visitor& visit) {
+        if (node == nullptr)
+            return;
 
         // Visiting the parent first exposes differences in shape between trees with identical
         // sorted keys.
@@ -134,7 +129,8 @@ private:
     }
 
     static void destroy(Node* node) {
-        if (node == nullptr) return;
+        if (node == nullptr)
+            return;
 
         destroy(node->left);
         destroy(node->right);
@@ -167,8 +163,7 @@ public:
             if (key == current->key)
                 return &current->value;
 
-            current = key < current->key
-                ? current->left : current->right;
+            current = key < current->key ? current->left : current->right;
         }
 
         return nullptr;
